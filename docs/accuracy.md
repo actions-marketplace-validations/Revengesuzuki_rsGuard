@@ -82,6 +82,79 @@ after 30 seconds.
 The data holds no lure in one of the new languages, and very few posts in Hindi, Turkish or Indonesian. How well the word
 lists catch real ones is not known. Native speakers can [correct them](../CONTRIBUTING.md).
 
+## Check of version 1.2.0
+
+Version 1.2.0 closes several ways to hide an honest comment by mistake, and adds the rules `fix-archive` and
+`workflow-code`. The rules were frozen first and then run once on hours nobody had looked at. On 21 December 2026 version
+1.2.0 ran next to 1.1.0 on the same posts:
+
+| Posts | Count | Hidden by 1.1.0 | Hidden by 1.2.0 | Labelled by 1.1.0 | Labelled by 1.2.0 |
+|---|---:|---:|---:|---:|---:|
+| New random hour from each of 119 days, November 2025 to December 2026 | 195,998 | 0 | 0 | 2 | 2 |
+| All hours from 6 to 20 December 2026, used while writing the rules | 145,156 | 80 | 80 | 19 | 19 |
+
+If every author were a two-day-old account that replies after 30 seconds, 1.1.0 would hide one harmless post in the first
+row and 1.2.0 none. The price is more labels: 58 instead of 38.
+
+Two waves of `fix.zip` links, on 5 July and 29 November 2026, were used to write `fix-archive`. It labels all 24 comments
+found there. Version 1.1.0 missed every one. Nothing is hidden for this alone, so somebody has to look at the label.
+
+The branch name check ran on 174,977 newly opened pull requests from the hours used while writing the rules. It reported
+seven, all with shell code in the name.
+
+What the Action does on GitHub was tested against an imitation of its API, not in a live repository.
+
+## Check of version 1.2.1
+
+Version 1.2.1 corrects mistakes, some of them new in 1.2.0. On 22 December 2026 it ran next to 1.2.0 on the same posts,
+after the rules were finished:
+
+| Posts | Count | Hidden by 1.2.0 | Hidden by 1.2.1 | Labelled by 1.2.0 | Labelled by 1.2.1 |
+|---|---:|---:|---:|---:|---:|
+| New random hour from each of 89 days, November 2025 to December 2026 | 141,814 | 0 | 0 | 3 | 3 |
+| All hours from 6 to 20 December 2026, used while writing the rules | 145,156 | 80 | 80 | 19 | 19 |
+
+Every verdict was the same in both versions, also when every author was treated as a two-day-old account that replied after
+30 seconds. No post in this data used the tricks that 1.2.1 closes, so invented samples cover them.
+
+A sentence can still turn a comment that would be hidden into one that only gets a warning and a label. No list of words
+can tell every honest question from a pretended one.
+
+## Check of version 1.3.0
+
+On 22 December 2026 version 1.3.0 ran next to 1.2.1 on the same posts:
+
+| Posts | Count | Hidden by 1.2.1 | Hidden by 1.3.0 | Labelled by 1.2.1 | Labelled by 1.3.0 |
+|---|---:|---:|---:|---:|---:|
+| New random hour from each of 70 days, November 2025 to December 2026 | 130,755 | 0 | 0 | 4 | 4 |
+
+No verdict changed. So this shows that the new rules stay quiet, and not that they find new attacks. The support chat rule
+was tried on all posts stored from earlier checks as well, about 1.2 million. It matched three replies, all from the same
+scam, and first also one harmless reply. The rule was narrowed after that.
+
+The archive holds no changed files. As a stand-in, the source files of about 480 popular npm and PyPI packages were read as
+if a pull request had added them. `hidden-code` first matched four files with very deep indentation, and its limit was
+raised. After that it matched nothing in 134,155 files of packages that had not been used before, and neither did
+`scrambled-code`. How often honest pull requests trigger `weaker-workflow` is unknown.
+
+## Check of version 1.3.1
+
+On 22 December 2026 version 1.3.1 ran next to 1.3.0 on hours that were picked after its rules were finished:
+
+| Posts | Count | Hidden by 1.3.0 | Hidden by 1.3.1 | Labelled by 1.3.0 | Labelled by 1.3.1 |
+|---|---:|---:|---:|---:|---:|
+| 110 random hours, November 2025 to December 2026 | 177,266 | 1 | 1 | 11 | 15 |
+
+The four new labels are all shell code aimed at a workflow, in repositories that look like security exercises. Since 1.3.1
+a dangerous post that stays visible gets the public warning. That happened once in this data, on one of these four posts.
+
+The changed files of 1,284 pull requests from forks were read with git, as they were when the pull request was opened. 16 of
+them (1.2%) would get a label: 13 for `agent-config` and 3 for `weaker-workflow`. All three add `pull_request_target`.
+Of the 64 that touch a workflow, that is 4.7%. The sample leaves out pull requests that changed after they were opened.
+
+Hiding, unhiding, editing, labelling and warning were tried on the real GitHub with version 1.3.0, in a test repository
+with one account. The comment was hidden within 25 seconds. Pull requests from forks were not tried there.
+
 ## What to keep in mind
 
 - The archive does not say who is a member of a project. Only owners were left out, so many posts counted here would have
@@ -93,7 +166,7 @@ lists catch real ones is not known. Native speakers can [correct them](../CONTRI
 
 ## Samples in this repository
 
-`npm run benchmark` runs 132 malicious and 112 harmless samples. They were written for this project, so they only show that
+`npm run benchmark` runs 158 malicious and 138 harmless samples. They were written for this project, so they only show that
 nothing broke. They carry a `¦` inside commands and addresses, and no name in them resolves to a live download.
 
 [Back to rsGuard](../README.md)

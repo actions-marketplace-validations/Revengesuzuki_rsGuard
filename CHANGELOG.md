@@ -1,5 +1,91 @@
 # Changelog
 
+## 1.3.2
+
+Security release. Please update.
+
+- Fixed: the hourly check read only the first 300 files of a pull request, so a bad file could hide behind them. It now reads
+  up to 3,000, which is all that GitHub lists. When there are too many for one run, the report says so.
+
+## 1.3.1
+
+Security release. Please update.
+
+- Fixed: a lure dressed up as a warning or a quote stayed visible with nothing but a label. It still stays visible, because
+  honest people warn and quote too, but the thread now gets the public warning. The hourly check does the same.
+- Fixed: when rsGuard had already marked a pull request, files pushed later were not reported if they only ask for a review.
+  rsGuard now leaves a short note in the pull request that says what to look at, and remembers the files by it. The note
+  needs `reply: true`, which is the default.
+- Fixed: an encoded or downloaded script inside `$(...)`, written for a workflow and not for a reader, was called clean. It
+  gets the label for review.
+- Browser extension: copying is also blocked for a dangerous command inside a warning or a quote. One click allows it.
+- Hiding, unhiding, editing, labelling and warning were tried on the real GitHub for the first time, with version 1.3.0.
+
+## 1.3.0
+
+- New: a trial in one file. [`examples/try.yml`](examples/try.yml) lists what rsGuard would have done to the posts of the
+  last 30 days, and changes nothing.
+- New: replies that send people to a "support" chat on a free web host get the label for review.
+- New checks of pull request files: code pushed far out of view or hidden in a font or image file gets the warning.
+  Scrambled code, and workflows that lose a protection such as a pinned version, get the label for review.
+- New: the hourly check reads releases too. A release that a workflow publishes did not start rsGuard before.
+- New: before rsGuard acts on a post, it asks GitHub whether the author can write to the repository. That protects members
+  who keep their membership private.
+- Changed: `fix-archive` also covers `.exe`, `.msi` and Codeberg, and ignores logs, fonts and branch downloads.
+- Changed: `workflow-code` no longer flags titles such as "fix $(cat VERSION)", and finds more ways to read a token.
+- The report says how many posts protect mode would hide and label.
+
+## 1.2.1
+
+Security release. Please update. Several of these problems came with 1.2.0.
+
+- Fixed: one added sentence such as a question about safety could keep a lure visible. When the author answers it or
+  praises the command, the comment is hidden. Otherwise the thread now gets the public warning.
+- Fixed: rsGuard took the :eyes: reaction of other workflows for its own and left a lure alone. It now looks for two
+  reactions of its own, and renews them after an edit.
+- Fixed: a word such as "admin" or "user" near an archive password switched the password rule off.
+- Fixed: "the password is visible while typing" next to a file link was treated as malware.
+- Fixed: unknown HTML tags inside a command hid it from rsGuard.
+- Fixed: issues and pull requests got their label and warning back after a maintainer had removed both.
+- Fixed: a bad file that was pushed to a pull request after a first warning was not reported.
+- Fixed: a comment that was deleted before the check still caused a public warning and a failed run.
+- Fixed: a long row of dashes slowed the check down, and an exhausted rate limit made every request wait.
+- Fixed: your own install command in release notes failed the run, although it is in your README.
+- Fixed: `workflow-code` flagged ordinary code in backticks in a branch name.
+- Report mode says whether protect mode would hide or label a post, and why a high score is not enough to hide it.
+- Browser extension: commands with a clickable address are recognized, and copying is also blocked for a dangerous command
+  below "is this safe?".
+- Command line: `check` mentions a bare download command, and a missing file gives a readable message.
+
+## 1.2.0
+
+Please update, and [switch to two workflow files](README.md#github-action). The old single file keeps working.
+
+Fewer honest comments hidden:
+
+- Fixed: the login and password of a test account next to a file link was treated as malware.
+- Fixed: new users who described how they installed something, asked "is this safe?" or reported that they had been
+  attacked could be hidden.
+
+Fewer ways around it:
+
+- Fixed: one warning word in another language kept an English lure visible.
+- Fixed: HTML tags inside a command hid it from rsGuard.
+- New rule `fix-archive`: a reply that links a `fix.zip` on a file host or in somebody else's repository gets the label for
+  review.
+- New rule `workflow-code`: shell code in titles, texts and branch names that attacks your own workflows.
+- A bare download command from a new account gets the label for review.
+
+GitHub Action:
+
+- It remembers an unhidden comment even when you delete the warning or turn warnings off. For that it leaves an :eyes:
+  reaction on posts it acted on.
+- A comment on a pull request now also triggers a check of its text, files, reviews and branch name.
+- A refused request or a rate limit no longer counts as "there is no such thread" or "there is no README".
+- `max-actions` counts only real changes.
+- The run fails when a release of your repository looks like malware, or when nothing could be read.
+- The examples are split in two, so new posts are still checked when GitHub turns the hourly sweep off.
+
 ## 1.1.0
 
 - Lures in 16 more languages: Turkish, Spanish, Portuguese, French, German, Italian, Polish, Russian, Ukrainian,
