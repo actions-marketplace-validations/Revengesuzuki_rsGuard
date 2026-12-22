@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.3.4
+
+Security release. Please update. The rules are the same as in 1.3.3.
+
+- Fixed: the hourly check read the files of only the 50 pull requests that changed last, so many new ones could push a bad
+  one out of sight. It now reads one page of each pull request in turn, up to 400 pages or 4 minutes per run. The report
+  says what was left out.
+- Fixed: the hourly check read only the last 40 reviews of a pull request. It now goes back through all reviews of the
+  last 24 hours, up to 50 more requests per run.
+- Fixed: after a maintainer collapsed the warning, the next lure in that thread got no visible one. A new lure that stays
+  visible now gets a new warning, and new files that need a look get a new note.
+- When a pull request has more than 300 reviews, the check after a new comment says that it did not read them all.
+
+## 1.3.3
+
+Security release. Please update.
+
+- Fixed: GitHub leaves out the changes of large and binary files, and rsGuard called such a file clean. The report now says
+  how many files it could not read. A workflow or an editor task file among them gets the label for review.
+- Fixed: a line break, an escape or a comment inside an editor task hid it from `auto-run-task`. Unusual spaces, a very long
+  gap or a comment in front did the same for `hidden-code`, which now reads workflows and makefiles too. A change to a file
+  that already had an auto-run task gets the label for review.
+- Fixed: GitHub can start a scheduled run hours late, and posts from the time in between were never read. Scheduled runs
+  now look back 24 hours instead of 3. If you set `sweep-hours` yourself, raise it.
+- Fixed: when GitHub did not answer a question about a dangerous post, the post stayed visible with a label at most. It
+  still stays visible, but the thread gets the warning, and the next hourly check can hide the post.
+- Fixed: with your own `bot-login`, a person whose account has the same name as your bot could keep a post from being
+  hidden. rsGuard now checks that the comment is from a bot.
+- Fixed: the hourly check put back the review label on a review after a maintainer had removed it.
+
 ## 1.3.2
 
 Security release. Please update.
