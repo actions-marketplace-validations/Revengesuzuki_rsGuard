@@ -6,6 +6,9 @@ Public reports behind the rules, checked on 22 December 2026.
 |---|---|
 | PowerShell "fix" in comments, address built from pieces | [BleepingComputer, Dec 2026](https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/) |
 | Shell code in branch names and titles that attacks workflows | [Datadog](https://datadoghq.com/blog/engineering/stopping-hackerbot-claw-with-bewaire) |
+| Shell code in issue titles that prints the secrets of a workflow | [OpenSourceMalware, Dec 2026](https://opensourcemalware.com/blog/80-second-kraken) |
+| "Your key was leaked, move your funds" | [OpenSourceMalware, Nov 2026](https://opensourcemalware.com/blog/walletguard-phishing-campaign) |
+| Pull requests that read tokens during a build or an install | [StepSecurity, Dec 2026](https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack), [SafeDep, 2026](https://safedep.io/prt-scan-github-actions-exfiltration-campaign/) |
 | Archive link with a password | [Gen, 2024](https://www.gendigital.com/blog/news/innovation/lumma-stealer-github) |
 | Fake security issue, then "press Win+R and paste" | [BleepingComputer, Sep 2024](https://www.bleepingcomputer.com/news/security/clever-github-scanner-campaign-abusing-repos-to-push-malware/) |
 | Fake VS Code alerts in Discussions | [BleepingComputer, Mar 2026](https://www.bleepingcomputer.com/news/security/fake-vs-code-alerts-on-github-spread-malware-to-developers/amp/) |
@@ -14,7 +17,9 @@ Public reports behind the rules, checked on 22 December 2026.
 | Editor tasks that run when a folder is opened | [Trend Micro, Apr 2026](https://www.trendmicro.com/en/research/26/d/void-dokkaebi-uses-fake-job-interview-lure-to-spread-malware-via-code-repositories.html) |
 | Loader pushed out of view in a pull request, or hidden in a font file | [StepSecurity, 2026](https://www.stepsecurity.io/blog/polinrider-malware-open-source-pull-requests) |
 | Pull requests that weaken workflows | [Corgea, Dec 2026](https://corgea.com/research/github-actions-workflow-weakening-pull-requests-leoone18-december-2026) |
+| `fix.zip` attached to a comment, `fix.apk` in a new repository, addresses such as `//files%2Eexample%2Ecom` | Found in [GH Archive](https://www.gharchive.org/), 4 to 9 Jul 2026 |
 | "Contact our support agent" on a free web host | Found in [GH Archive](https://www.gharchive.org/), Nov and Dec 2025 |
+| Side income for a "collaboration", or for sitting in somebody else's interviews | Found in [GH Archive](https://www.gharchive.org/), Jan to Nov 2026. |
 | Orders to AI assistants in issues | [Datadog](https://datadoghq.com/blog/engineering/stopping-hackerbot-claw-with-bewaire), [Microsoft, Jun 2026](https://microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case) |
 | Windows system tools: mshta, finger, nslookup | [Kaspersky](https://www.kaspersky.com/blog/clickfix-attack-variations/55340/) |
 | Remote share mapped and run | [The Hacker News, Mar 2026](https://thehackernews.com/2026/03/investigating-new-click-fix-variant.html?m=0) |

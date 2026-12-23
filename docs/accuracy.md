@@ -164,6 +164,116 @@ got worse. All 181,327 posts (152 hours) got the same result. So did all 1,493 p
 Those files were read with git, which leaves nothing out. How often GitHub leaves out a file was not measured. None of the
 pull requests changes more than 500 lines of a workflow or an editor task file.
 
+## Check of version 2.0.0-beta.1
+
+The rules for posts are the same as in 1.3.4, so posts get the same scores. New are the rules for files. On 22 December 2026
+both versions ran on the changed files of 1,361 pull requests from forks, one per repository, read with git. The sample is
+not new.
+
+| | 1.3.4 | Beta |
+|---|---:|---:|
+| Pull requests that would get a label | 9 (0.7%) | 1 (0.1%) |
+| because of `agent-config` | 8 | 0 |
+| because of `weaker-workflow` | 1 | 1 |
+
+In the other eight, the only finding was a change to written instructions for AI assistants. They are now listed in the
+report. No attack was found among these files, so this says nothing about how many attacks the beta finds.
+
+The beta ran in a live test repository with one account, changed only so that it does not skip the owner. It hid two imitated
+lures posted 9 seconds apart and wrote one warning for both. A third one that asked "Is this safe?" stayed visible, and the
+warning then said that only some were hidden. After one comment was unhidden and the label removed, a sweep left both alone.
+In a pull request it found an editor task that starts by itself in a file of 45,013 lines, whose changes GitHub leaves out.
+
+Later that day, runs were started in the same second, stopped halfway and made late there. Three runs that each found another
+lure in the same thread left one warning that knew all three, twice in a row. So did two sweeps and a run for a new comment. A
+sweep that had last finished 95 minutes earlier found a lure that was too old for its usual hour. Pull
+requests from forks were tested against a simulated GitHub only.
+
+## Check of version 2.0.0-beta.2
+
+On 22 December 2026 the rules of beta 2 ran next to those of beta 1 on 301,815 posts and on the files of 1,492 pull requests from
+forks. All of this data had been used before, also while writing these rules, so it cannot show how the rules do on new posts.
+
+| | Beta 1 | Beta 2 |
+|---|---:|---:|
+| Comments hidden | 83 | 83 |
+| Honest comments among them | 0 | 0 |
+| Issues with a wrong malware label | 1 | 0 |
+| Issues with shell code for workflows in the title, of 3 | 0 | 3 |
+| Pull requests with a label | 2 | 3 |
+
+No honest post got a new label. The new label on a pull request is right: it adds an install script that reads the token of the
+workflow. Three real issues of the wallet campaign, from another hour, get a label too. A check on hours that nobody has looked
+at follows below.
+
+## Check of version 2.0.0
+
+On 23 December 2026 beta 2 and 2.0.0 ran on 123 hours that no earlier check had used: 120 random hours from January to October
+2025, and the three hours from 21:00 to 24:00 UTC on 22 December 2026, after the rules of beta 2 were finished.
+
+| | |
+|---|---:|
+| Posts by people other than the repository owner | 992,835 |
+| of those, comments and reviews that rsGuard could hide | 591,746 |
+| **Hidden** | **0** |
+| Labelled for review | 30 |
+| Releases that are only reported | 7 |
+
+Of the 30 labelled posts, 11 send people to a fake support chat and one tries to run code in a workflow. Three put invisible text
+into a file name. The other 15 look honest, about one in 66,000 posts. No fake fix was found in these hours, so they say nothing
+about how many attacks 2.0.0 catches.
+
+Beta 2 also labelled 10 honest comments that link to a build of the same project in another repository. That was fixed after
+this check, so the 30 is a little better than a first look would show. Every other post got the same result from both.
+
+## Check of version 2.1.0
+
+On 23 December 2026 the rule `side-job` was written with 162,485 posts from 160 random hours of 2026. It finds the 111 offers in
+them. Then it ran on 273 other hours, 150 from 2026 and the 123 hours of the last check:
+
+| | 2026 | 2025 |
+|---|---:|---:|
+| Posts | 148,237 | 991,589 |
+| Offers labelled | 65 | 0 |
+| Honest posts among them | 0 | 0 |
+
+The first version of the rule labelled 64. A wide text search over the same hours of 2026 found one more offer, so the rule was
+changed and all 273 hours were checked again.
+
+Everything else got the same result as in 2.0.1. In the hours of 2026, two comments were hidden, both fake fixes of the December
+campaign.
+
+## Check of version 2.2.0
+
+On 23 December 2026 version 2.1.0 ran on hours that were picked for this check: 33 whole days of 2026, 60 random hours from September
+to December 2024, 60 of 2025 and 80 of 2026, and six hours of the same night. Some single hours of 2025 and 2026 may have
+been in an earlier check.
+
+| Version 2.1.0 | |
+|---|---:|
+| Posts by people other than the repository owner | 1,880,930 |
+| of those, comments and reviews that rsGuard could hide | 1,259,519 |
+| Hidden | 4 |
+| **Hidden by mistake** | **3** |
+
+The three were a copied console, a test report and a shared disk image. The archive does not say whether their authors are
+members, whose posts rsGuard skips. Version 2.2.0 hides none of the three and still hides all 81 comments that
+2.1.0 hides between 6 and 20 December.
+
+The new rules were written with a wave of fake fixes from 5 to 9 July 2026. They were then frozen and run on 288 hours from
+the end of June, July and the end of November 2026, and on the 140 random hours:
+
+| Frozen rules | |
+|---|---:|
+| Posts | 809,513 |
+| Posts that only the new version labels | 12 |
+| Honest posts among them | 1 |
+
+Six of the 12 belong to the same wave, a day earlier, and five are fake support chats. The honest one is a patch for a
+library, attached by an account that seems to be younger than 60 days. The disk image turned up in these hours, so its fix
+came after this check. From 4 to 9 July, 2.1.0 labels 19 comments of the wave and 2.2.0 labels 96. How many more there
+were is not known. A list of comments by new accounts on those days, made without rsGuard, showed no other fake fix.
+
 ## What to keep in mind
 
 - The archive does not say who is a member of a project. Only owners were left out, so many posts counted here would have
@@ -175,7 +285,7 @@ pull requests changes more than 500 lines of a workflow or an editor task file.
 
 ## Samples in this repository
 
-`npm run benchmark` runs 158 malicious and 138 harmless samples. They were written for this project, so they only show that
+`npm run benchmark` runs 163 malicious and 142 harmless samples. They were written for this project, so they only show that
 nothing broke. They carry a `¦` inside commands and addresses, and no name in them resolves to a live download.
 
 [Back to rsGuard](../README.md)
