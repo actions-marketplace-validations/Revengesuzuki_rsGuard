@@ -1,5 +1,84 @@
 # Changelog
 
+## 2.4.1
+
+This version has no new rules. A post gets the same result as in 2.4.0.
+
+- A long post made of many download commands no longer keeps the check busy for many seconds.
+- When `max-actions` stops a sweep, the next one goes on with the posts that are left. After a gap of more than a day those posts
+  were never looked at again, and nothing said so. The summary now names their number.
+- The check of a new post warns when the last complete sweep was two or more days ago. GitHub turns schedules off after 60 days
+  without activity.
+- A sweep that is started by hand also goes back to the last complete one. When a sweep cannot go back far enough, it says so.
+- `rsguard check` reads files of any length. It used to stop after 140,000 characters and could call the file clean. The answer
+  names the line where the part with the finding starts, in JSON as `line`.
+- The browser extension also works when the first page of a tab is in the settings of GitHub and you go on from there.
+- The README has the command for npm 12, which refuses packages from GitHub without `--allow-git`.
+
+## 2.4.0
+
+All of these only ask for a review:
+
+- New rule `shady-ad`: ads for betting, sex and sites that sell personal data, in eight languages. It needs
+  several of their typical words, and more of them from an account older than 60 days. Requests for a filter list and complaints are left alone.
+- `side-job` also finds the offer that asks for "a contributor to help with my business" and names only a mail address.
+- `workflow-code` also looks at slash commands in comments.
+
+Browser extension:
+
+- The page no longer stops for a third of a second or more when the extension reads the first post. It now prepares the phrases of
+  a language only for a text with letters of that language, and needs far less time for it. What it finds stays the same.
+
+## 2.3.0
+
+Before you update, look at two settings. Both used to be wrong without a word, and now they stop the run with an error:
+
+- `reply`, `whole-thread` and `alert-issue` take only `true` or `false`. With `yes`, `no`, `on` or `off` the run stops. Until now
+  `reply: yes` counted as `false`.
+- An empty `token` stops the run. That happens when the name of the secret is wrong, or in runs for forks and Dependabot, which
+  get no secrets. Remove the line to use the token of the workflow.
+
+New rules, all of them only ask for a review:
+
+- `coin-recovery` labels ads for somebody who gets lost or stolen coins back. The FBI warns that such helpers take the
+  money of people who were robbed once already.
+- `odd-archive` labels an archive that an account younger than 60 days posts under a random name, or behind a link that calls
+  it something else.
+- `support-chat` knows support pages and chats in the 16 other languages, and more of the English texts.
+
+Browser extension:
+
+- It also reads titles, commit messages, all files of a gist and the folded part of long code. In lists and search results it
+  marks a title that looks like malware.
+- A link in a post that looks like malware asks before it opens, also on right click and drag.
+- Every copy button of such a post is blocked, "Copy Markdown" too.
+- Copying a marked title from a list asks first.
+- It also runs in Firefox 140 or newer, as a temporary add-on. The [README](README.md#browser-extension) says how.
+- [One page](docs/try-extension.md) shows a harmless lure, to see whether the extension works.
+- Long pages are faster, because it reads only the posts that changed.
+- Screen readers also announce a warning that is there when the page opens. After you allow a copy they read the right text.
+
+Command line:
+
+- `npx github:Revengesuzuki/rsGuard` runs it without cloning. `scan` takes the address of a repository, `GH_TOKEN` works too, and
+  `--version` prints the version.
+- It reads files that Windows PowerShell saved as UTF-16. Until now no rule saw a word of them.
+- Errors are one line that says what to do.
+
+Action:
+
+- When GitHub refuses something, the error names the permission or setting to change.
+- With the event `pull_request` the files are read too, no longer only the text.
+- Files that were read before a limit of the API stay in the result.
+- `mode: check` reads each job by itself and no longer takes the permissions of a neighbour for those of rsGuard.
+
+Fixed:
+
+- HTML comments are found the way GitHub's Markdown does it.
+- `side-job` and `support-chat` leave more honest posts alone: somebody who asks for a job, a call to all contributors, and a
+  contributor's own demo or preview with a support page in it.
+- An empty password in a piece of code, such as `password: ''`, no longer hides a comment that also links a program.
+
 ## 2.2.0
 
 Fixed, three honest comments that 2.1 would have hidden:

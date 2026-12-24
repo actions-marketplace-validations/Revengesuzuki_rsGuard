@@ -274,18 +274,113 @@ library, attached by an account that seems to be younger than 60 days. The disk 
 came after this check. From 4 to 9 July, 2.1.0 labels 19 comments of the wave and 2.2.0 labels 96. How many more there
 were is not known. A list of comments by new accounts on those days, made without rsGuard, showed no other fake fix.
 
+## Check of version 2.3.0
+
+On 23 December 2026 the new rules were written with the hours of the last check and then ran next to 2.2.0 on hours that no check
+of the same day had used. The first run had 239 random hours from September 2024 to December 2026. Two rules were
+corrected after it, so a second run followed with 50 other random hours and
+308 hours from 13 days of 2026.
+
+| | First run | Second run |
+|---|---:|---:|
+| Posts | 1,189,377 | 575,107 |
+| Posts that only the new version labels | 16 | 14 |
+| `coin-recovery` | 12 | 9 |
+| `support-chat` | 3 | 5 |
+| `odd-archive` | 1 | 0 |
+| Honest posts among them | 1 | 0 |
+
+The honest one was a file with a Japanese name, which GitHub had renamed to `default.zip`. The rule no longer compares names of
+attached files. `odd-archive` found nothing else in these hours. It rests on a few comments from July and November 2026,
+so how useful it is remains open. The lists for other languages were hardly tested either: a handful of real posts in
+Russian, Spanish and Italian, none in the others.
+
+A wide text search over the first run showed two ads that `coin-recovery` missed. It now finds one of them.
+
+2.2.0 hid 23 comments in both runs. 22 offer cracked programs with a password. One was honest: code with an empty password
+next to a link. That is fixed in 2.3.0.
+
+### Honest posts
+
+Later the same day `side-job`, `coin-recovery`, `support-chat` and `odd-archive` ran on 481 hours that no check had used, from
+September 2024 to October 2026. The rules were corrected after the first 178 hours. Every new kind of labelled post was read:
+
+| | First part | Second part |
+|---|---:|---:|
+| Posts | 942,410 | 1,530,439 |
+| `side-job` | 68 | 235 |
+| `support-chat` | 9 | 26 |
+| `coin-recovery` | 3 | 7 |
+| `odd-archive` | 0 | 0 |
+| Honest posts among them | 0 | 0 |
+
+Each post was also judged as if its account were one day old. One honest comment got a label that way: a test build on a host
+that gives every file a random name. Texts written for this check showed more weak spots. Labels went to a warning about a recovery
+scam, somebody who asks for a job, a contributor's own demo with a chat in it and a saved game with a plain description. All of
+these are corrected and in `corpus/benign.jsonl`. In the stored posts the corrected rules lost none of the lures that they
+found before. A stranger who links a real support page on a free web host still gets a label.
+
+### Comments
+
+HTML comments are now found the way GitHub's Markdown does it. This was compared with cmark-gfm, the parser that GitHub publishes,
+on about 2 million texts put together at random from comment marks, code, lists, quotes and tags. In none of them did rsGuard take
+visible text for a comment. Where the two may disagree, it reads a comment as text. On 3,743 real posts with a comment in them,
+rsGuard reads every word that the parser shows, and in four of them it also reads a comment as text.
+
+For false alarms the change ran on 180 more hours, 679,978 posts that no check of the same day had used. No result changed.
+The last corrections ran on 60 other hours, 119,305 posts, 7,041 of them with a comment. No result changed there either.
+Among 70,776 stored posts from the earlier checks one honest review comment lost its label.
+
+## Check of version 2.4.0
+
+On 23 December 2026 every post in 250 unused hours of November and December 2026 went through 2.3.0: 83,606 posts, 15 of them
+labelled or hidden. From the rest, 2,944 posts were picked by account age, contact details, downloads and typical words, and read
+one by one. 54 of them were certainly or probably unwanted. Most were ordinary advertising, which rsGuard leaves alone. The
+most common ones that harm people were job offers from one mailbox (6) and ads for betting, sex and personal data.
+
+The changes were finished before the hours in this table were opened. Every new label was read:
+
+| | Nov, Dec 2026 | May to Oct 2026 |
+|---|---:|---:|
+| Hours | 121 | 900 |
+| Posts | 40,950 | 572,510 |
+| New labels | 9 | 14 |
+| Honest posts among them | 0 | 0 |
+
+Eight of the nine and all of the 14 are ads for betting or sex, many from the same campaigns. `workflow-code` found nothing new
+there, so its new form rests on two comments. Only some languages of `shady-ad` appear in these hours.
+
+Later the same day `shady-ad` ran on the 481 hours that the check of 2.3.0 describes, and was corrected after the first 178:
+
+| | First part | Second part |
+|---|---:|---:|
+| Posts | 942,410 | 1,530,439 |
+| `shady-ad` | 66 | 171 |
+| Honest posts among them | 0 | 0 |
+
+Judged as if the account were new, a request to block a betting site was called an ad. Texts written for this check showed the
+same for a thesis about comments that advertise betting, a hacked village website and a game portal that does not load. These are
+corrected and in `corpus/benign.jsonl`. The rule now takes two typical words from a new account, or one next to several common
+betting words, and it knows the words of filters and spam detectors in more languages. That costs 4 of the 161 ads that it found
+before.
+
+This version also prepares the phrases of the other languages later than before. To see that nothing else changed, both ways ran
+on about 267,000 stored posts with letters or signs outside ASCII, with 14 questions about each. All answers were the same.
+
 ## What to keep in mind
 
 - The archive does not say who is a member of a project. Only owners were left out, so many posts counted here would have
   been skipped in real use.
 - Account age was estimated from the account number.
+- The archive is not complete. [Google estimates](https://opensource.googleblog.com/2026/09/how-much-should-you-trust-your-oss-data.html)
+  that it has kept about half of the events since 2025, and less of some kinds in 2026. The counts here are of what it kept.
 - Text of pull requests is missing from the archive for these dates, so it was not measured.
 - The browser extension cannot see account age or reply time. It shows a milder notice in some cases where the Action
   hides the comment.
 
 ## Samples in this repository
 
-`npm run benchmark` runs 163 malicious and 142 harmless samples. They were written for this project, so they only show that
+`npm run benchmark` runs 170 malicious and 162 harmless samples. They were written for this project, so they only show that
 nothing broke. They carry a `¦` inside commands and addresses, and no name in them resolves to a live download.
 
 [Back to rsGuard](../README.md)

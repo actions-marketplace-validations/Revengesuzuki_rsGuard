@@ -13,8 +13,9 @@ in December 2026.
 rsGuard catches the reply, hides it in your repository and tells readers not to run it. It works from fixed rules, so it
 needs no AI service, no API key and no server.
 
-On 725,352 real posts from 120 randomly chosen days, version 1.0.0 hid two. Both were attacks. Version
-2.0.0 ran on 992,835 other posts and hid none.
+On 725,352 real posts from 120 randomly chosen days, version 1.0.0 hid two. Both were attacks. Checks of later versions on
+other days found four honest comments that were hidden, and each mistake was fixed in the next version. The newest rules
+ran on 2.5 million posts that no check had used and labelled no honest one.
 [How that was measured](docs/accuracy.md)
 
 ## One fake fix, taken apart
@@ -140,22 +141,34 @@ updates:
 ### Browser extension
 
 Download `rsguard-extension.zip` from the [latest release](https://github.com/Revengesuzuki/rsguard/releases/latest) and
-unpack it. In Chrome or Edge, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the
-unpacked folder. It does not update itself.
+unpack it into a folder that you keep. The browser reads it from there at every start.
 
-It runs on github.com and gist.github.com. It stores nothing and sends nothing.
+1. In Chrome, open `chrome://extensions`. In Edge, open `edge://extensions`.
+2. Turn on **Developer mode**, click **Load unpacked** and pick the folder that has `manifest.json` in it.
+3. Reload the GitHub pages that are already open.
+4. Open [this page](docs/try-extension.md) to see whether it works. It shows a harmless lure and what to do when nothing happens.
+
+In Firefox 140 or newer, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick `manifest.json`.
+Firefox removes it when it closes, because the extension is not signed by Mozilla.
+
+It does not update itself. For a new version, replace the files in the folder and press the reload button of the extension. It runs on github.com and gist.github.com, stores nothing and sends nothing. It reads posts, the
+title of a thread, README files, commit messages and the files of a gist. In a post that looks like malware it blocks copying,
+and a link asks before it opens. In lists and search results it marks a title that looks like malware, and asks before you copy it.
 
 ### Command line
 
-With Node.js 22 or newer:
+With Git and Node.js 22 or newer, and nothing to install:
 
 ```bash
-git clone https://github.com/Revengesuzuki/rsguard && cd rsguard
-node bin/rsguard.js scan owner/name --hours 168
-node bin/rsguard.js check comment.txt
+npx --allow-git=root github:Revengesuzuki/rsGuard scan owner/name --hours 168
+npx --allow-git=root github:Revengesuzuki/rsGuard check comment.txt
 ```
 
-Set `GITHUB_TOKEN` to include discussions, reviews and commit comments.
+npm 12 fetches a package from GitHub only with `--allow-git`. Without it the command stops with `EALLOWGIT`. npm 10 and 11 work
+with the option too.
+
+Set `GITHUB_TOKEN` to include discussions, reviews and commit comments. If you use the GitHub CLI, `gh auth token` prints one.
+Without a token GitHub allows 60 requests an hour, which is enough for a small repository.
 
 ## The tricks it knows
 
@@ -175,7 +188,7 @@ one runs it, rsGuard reads them together.
 "Patched" builds from other repositories, archive links posted with a password, file-sharing sites, editor extensions
 from outside the store, and files attached to a comment so that their address looks like it belongs to a trusted
 repository. Replies that only link a `fix.zip` or `fix.apk` get a label for review, and so do links that hide their address
-behind codes such as `%2E`.
+behind codes such as `%2E`, and archives from new accounts with a random name or a link that calls them something else.
 </details>
 
 <details>
@@ -184,7 +197,8 @@ behind codes such as `%2E`.
 
 Fake security alerts with a link that gives an app access to your GitHub account, replies that send you to a "support" chat
 on a free web host, and issues that tell you to move the money of a leaked wallet. Offers of side income that want to
-continue in a private call get a label too. Some of them ask you to sit in job interviews for somebody else.
+continue in a private call get a label too. Some of them ask you to sit in job interviews for somebody else. Ads for people who
+get lost or stolen coins back, for betting, for sex or for the personal data of others get one as well.
 </details>
 
 <details>
@@ -214,7 +228,7 @@ add code that reads tokens during an install, a build or a test. This is an alar
 already, so look at its log and change the secrets it could read.
 </details>
 
-All 52 rules, with their points and where each trick has been seen, are in [docs/rules.md](docs/rules.md).
+All 55 rules, with their points and where each trick has been seen, are in [docs/rules.md](docs/rules.md).
 
 ## When it gets one wrong
 
@@ -243,7 +257,8 @@ Then please [report it](https://github.com/Revengesuzuki/rsguard/issues/new/choo
   15 minutes, but GitHub often starts it hours late or skips a run. The next one then goes back to where the last one stopped. A push to
   your default branch starts it too, and after a quiet hour a new comment gets the newest 20 pull requests checked. Bad
   code that is pushed and removed again in between is missed. In a public repository GitHub turns scheduled workflows off
-  after 60 days without activity, until you turn the sweep on again in the **Actions** tab.
+  after 60 days without activity, until you turn the sweep on again in the **Actions** tab. When the last complete sweep was two
+  or more days ago, the check of a new post says so in its summary and as a warning.
 - **It cannot read every file.** GitHub lists no more than 3,000 files of a pull request and leaves out the changes of large
   ones. rsGuard fetches the risky ones up to 3 MB. The report says how many were not read.
 - **Languages:** it knows the usual wording in English and 16 other languages, but it was only tested on real attacks in
