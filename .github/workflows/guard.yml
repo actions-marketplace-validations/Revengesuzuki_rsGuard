@@ -1,3 +1,7 @@
+# rsGuard. Copyright (C) 2026 Revengesuzuki
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Additional terms: see NOTICE
+
 # The shared part of examples/shared.yml and examples/shared-sweep.yml. It runs in the repository that calls it, with the
 # permissions that the caller gives, and never in this one.
 name: rsGuard guard
@@ -37,7 +41,7 @@ jobs:
           path: rsguard-state.json
           key: rsguard-state-none
           restore-keys: rsguard-state-
-      - uses: Revengesuzuki/rsguard@v2.5.0
+      - uses: Revengesuzuki/rsguard@v2.5.1
         with:
           mode: ${{ inputs.mode }}
           allow: ${{ inputs.allow }}
@@ -59,7 +63,7 @@ jobs:
           path: rsguard-state.json
           key: rsguard-state-none
           restore-keys: rsguard-state-
-      - uses: Revengesuzuki/rsguard@v2.5.0
+      - uses: Revengesuzuki/rsguard@v2.5.1
         id: rsguard
         with:
           mode: ${{ inputs.mode }}

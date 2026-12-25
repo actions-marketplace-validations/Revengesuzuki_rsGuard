@@ -3,7 +3,7 @@
 # Malware is posted as bug fixes. rsGuard finds it.
 
 [![Tests](https://github.com/Revengesuzuki/rsguard/actions/workflows/test.yml/badge.svg)](https://github.com/Revengesuzuki/rsguard/actions/workflows/test.yml)
-[![MIT license](https://img.shields.io/badge/license-MIT-a8443a)](LICENSE)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-a8443a)](LICENSE)
 
 Open an issue in a popular repository and you may get a reply within a minute: same error here, this command fixed it.
 Run the command and you have installed malware. A researcher counted at least
@@ -15,7 +15,7 @@ needs no AI service, no API key and no server.
 
 On 725,352 real posts from 120 randomly chosen days, version 1.0.0 hid two. Both were attacks. Checks of later versions on
 other days found four honest comments that were hidden, and each mistake was fixed in the next version. The newest rules
-ran on 3.4 million posts that no check had used. They labelled four honest ones, and those mistakes are fixed as well.
+only ask for a review. On 12.8 million posts that no check had used, they labelled 15 honest ones. Eight of these mistakes are fixed.
 [How that was measured](docs/accuracy.md)
 
 ## One fake fix, taken apart
@@ -88,7 +88,7 @@ warning in the thread.
 4. Check the setup. Copy [`examples/check.yml`](examples/check.yml), and run **rsGuard check** from the **Actions** tab. It
    says what works, what is broken and what it cannot see.
 
-rsGuard trusts [250 well-known installers](engine/installers.js) and the install commands in your README. If yours is
+rsGuard trusts [255 well-known installers](engine/installers.js) and the install commands in your README. If yours is
 written down somewhere else, add its address:
 
 ```yaml
@@ -148,7 +148,8 @@ Download `rsguard-extension.zip` from the [latest release](https://github.com/Re
 unpack it into a folder that you keep. The browser reads it from there at every start.
 
 1. In Chrome, open `chrome://extensions`. In Edge, open `edge://extensions`.
-2. Turn on **Developer mode**, click **Load unpacked** and pick the folder that has `manifest.json` in it.
+2. Turn on **Developer mode**, click **Load unpacked** and pick the folder that has `manifest.json` in it. Leave Developer mode on,
+   because the browser switches the extension off without it.
 3. Reload the GitHub pages that are already open.
 4. Open [this page](docs/try-extension.md) to see whether it works. It shows a harmless lure and what to do when nothing happens.
 
@@ -201,7 +202,7 @@ behind codes such as `%2E`, and archives from new accounts with a random name or
 
 Fake security alerts with a link that gives an app access to your GitHub account, or whose links to "GitHub Support" and
 "change your password" lead somewhere else. Replies that send you to a "support" chat on a free web host, issues that tell you
-to move the money of a leaked wallet, and news that you were picked for free coins. Offers of side income that want to
+to move the money of a leaked wallet, offers of free coins or funding that want your wallet, and invoices with a number to call. Offers of side income that want to
 continue in a private call get a label too. Some of them ask you to sit in job interviews for somebody else. Ads for people who
 get lost or stolen coins back, for betting, for sex or for the personal data of others get one as well.
 </details>
@@ -210,7 +211,7 @@ get lost or stolen coins back, for betting, for sex or for the personal data of 
 <summary><b>Traps for AI assistants</b></summary>
 <br>
 
-Orders hidden in HTML comments or invisible text, and pull requests from outsiders that change settings, hooks or scripts of
+Orders hidden in HTML comments or invisible text, orders to give out secrets, and pull requests from outsiders that change settings, hooks or scripts of
 an AI assistant, such as `.claude/settings.json`. When files need a second look, rsGuard leaves a short note in the pull
 request. A change to written instructions such as `AGENTS.md` is only listed in the report.
 </details>
@@ -233,7 +234,7 @@ add code that reads tokens during an install, a build or a test. This is an alar
 already, so look at its log and change the secrets it could read.
 </details>
 
-All 57 rules, with their points and where each trick has been seen, are in [docs/rules.md](docs/rules.md).
+All 60 rules, with their points and where each trick has been seen, are in [docs/rules.md](docs/rules.md).
 
 ## When it gets one wrong
 
@@ -267,13 +268,19 @@ Then please [report it](https://github.com/Revengesuzuki/rsguard/issues/new/choo
 - **It cannot read every file.** GitHub lists no more than 3,000 files of a pull request and leaves out the changes of large
   ones. rsGuard fetches the risky ones up to 3 MB. The report says how many were not read.
 - **Languages:** it knows the usual wording in English and 16 other languages, but it was only tested on real attacks in
-  English.
+  English. In the others only false alarms were measured: [9 labels on 101,119 posts, and nothing hidden](docs/accuracy.md#honest-posts-in-other-languages).
 - **It does not read** images, wikis or the pages behind links.
 
 Other tools do some things better. [docs/comparison.md](docs/comparison.md) says which.
 
+## License
+
+rsGuard is free software under the [GNU General Public License](LICENSE), version 3 or later. [NOTICE](NOTICE) has additional terms: copies
+keep the author's name and the link to this project, and a changed version says that it was changed and does not pose as the original.
+Versions up to 2.5.0 stay under the MIT license they were released with.
+
 ---
 
-[Sources](docs/sources.md) | [Report a vulnerability](SECURITY.md) | [Changelog](CHANGELOG.md) | [MIT license](LICENSE)
+[Sources](docs/sources.md) | [Report a vulnerability](SECURITY.md) | [Changelog](CHANGELOG.md) | [GPL-3.0-or-later](LICENSE)
 
 <sub>rsGuard is not affiliated with GitHub.</sub>
