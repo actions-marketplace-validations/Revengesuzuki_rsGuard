@@ -533,8 +533,8 @@ Both labels are on ads for casinos. If every account were a day old, one honest 
 
 An earlier version of this page gave 291 posts for Hindi after two runs. Most of those were Sanskrit, from a few projects that publish old texts, and the program that tells the languages apart called them
 Hindi. All 926 such posts of the four runs were sorted again by common Hindi words, and what was left was read one by one. In more than 9,300 hours there are only 103, so
-rsGuard can hardly be measured in Hindi. One of the 103 is an ad for somebody who gets stolen coins back. It got no label, because
-`coin-recovery` only knows English.
+rsGuard can hardly be measured in Hindi. One of the 103 is an ad for somebody who gets stolen coins back. 2.5.1 gives it no
+label, because its `coin-recovery` only knows English. [The version after it](#ads-for-stolen-coins-in-other-languages) knows the other languages too.
 
 ### Files of pull requests
 
@@ -598,6 +598,88 @@ On 25 December 2026 the published 2.4.1 was installed first and 2.5.1 then put o
   did not hide, label or warn a second time, left a comment visible that a maintainer had unhidden, and added a second lure to the warning of 2.4.1. It read the state file of
   2.4.1 and went through the files of the pull request once more, without a second note. The example workflows ask for the same permissions as before.
 
+## Check of version 2.6.0
+
+### Ads for stolen coins in other languages
+
+`coin-recovery` finds ads for somebody who gets lost or stolen coins back. Up to 2.5.1 it only knew English. Two real ads in other languages were the start: the Hindi one above and
+[a Spanish one](https://github.com/estherfords/My-solana-recovery-experience-with-Mighty-Hacker-Recovery-Expert./issues/1) that the search of GitHub shows. Both tell the same story as the English ads, and the name of the service stays English. A search on GitHub in German,
+French, Portuguese, Turkish, Russian, Chinese and Korean brought no other.
+
+On 25 December 2026 the rule was written with 527 random hours from January 2024 on. Then it was left as it was and ran next to 2.5.1 on 1,892 other hours. No check of rsGuard had used any of them.
+
+| Hours that the rule had not seen | |
+|---|---:|
+| Events of issues, comments and reviews, bots included | 25,271,998 |
+| Posts by visitors that name a coin | 27,820 |
+| of these in the 16 other languages | 3,297 |
+| Labels by both versions, not read again | 291 |
+| Labels only by the new version | 1 |
+| Honest posts among the new labels | 0 |
+
+The new label is on another copy of the Hindi ad, posted the day before. No other verdict changed, also not with every account a day old. So among honest posts that name a coin in one of these languages the
+true rate of false alarms is below 1 in 1,100, with 95% confidence. Four of five of them are Chinese, and Hindi, Italian, Vietnamese and Indonesian have fewer than five each. A wide text search
+over the same posts showed no ad in another language that the rule missed.
+
+One real ad says little about how many the rule finds. Ads that were written for this check say a bit more. They came in sets of 32, two for each language, and each set had other words than the lists:
+
+| | Found at the first try | After the lists were corrected |
+|---|---:|---:|
+| Second set | 7 of 32 | 32 of 32 |
+| Third set | 16 of 32 | 24 of 32 |
+
+The lists were written with the first set. 48 honest texts in the 16 languages are about stolen coins, wallets that do not open and recovery services that crash. Six of them got a label at first and none did in the end.
+
+### Real ads, translated by a machine
+
+Later that day a better test took the place of invented ads. The archive has hundreds of real ads in English, and whoever posts them in another language lets a program translate them.
+So 40 of them were translated into all 16 languages with the translation models of Firefox, 640 texts. The rule above found 393 of these, 61%. Four things were missing:
+
+- telephone numbers written so that filters miss them, such as `+1, 240 ( 803 37 06`
+- names of services in English that the rule did not know, such as "CYBER TECH WIZARD"
+- "contact them" and "I am forever grateful to their team". Honest help says "contact us"
+- words that such a program picks, "Genesungsexperte" for a recovery expert
+
+With these it found 586, 92%. "I highly recommend" was tried as well and taken out again. It found six more ads, but 13 honest texts too, such as "I highly recommend a backup of your seed phrase".
+
+Then the rule was left as it was. 38 other real ads, from hours that the rule had not seen, were translated in the same way:
+
+| 38 real ads in 16 languages | Before | Now |
+|---|---:|---:|
+| Found | 389 of 608 (64%) | 513 of 608 (84%) |
+| Best language | Turkish, 32 of 38 | Turkish, 37 of 38 |
+| Weakest language | Vietnamese, 13 of 38 | Japanese, 28 of 38 |
+
+The English ads were picked by the English rule, so ads that it misses are not in this test. A person who writes the ad in another language chooses other words than a program.
+
+For false alarms both versions ran on 2,442 more random hours from January 2024 on:
+
+| Hours that the rule had not seen | |
+|---|---:|
+| Posts by visitors | 7,874,916 |
+| of these name a coin | 36,010 |
+| in one of the 16 other languages | 3,896 |
+| Labels by both versions, not read again | 350 |
+| Labels only by the new version | 1 |
+| Honest posts among the new labels | 0 |
+
+The new label is on a Spanish ad for hackers who also "get money back from scammers". So among honest posts that name a coin in one of these languages the true rate of false alarms is below 1 in 1,300, with 95% confidence.
+Three of four of them are Chinese. Of 34 honest texts written to be hard, one still gets a label: a note in French that a protocol has returned stolen ETH, with "contact them on Telegram".
+
+### Hindi, Italian, Vietnamese and Indonesian
+
+The first check had few posts in these languages. The same 2,442 hours brought more. Here every post was read by the program that tells the languages apart, also those without special letters:
+
+| Language | Before | New | Together | New labels | Honest among them | True rate in the new posts, with 95% confidence |
+|---|---:|---:|---:|---:|---:|---:|
+| Vietnamese | 447 | 2,373 | 2,820 | 4 | 0 | below 1 in 792 |
+| Indonesian | 1,354 | 1,195 | 2,549 | 13 | 1 | 1 in 1,195 seen, below 1 in 252 |
+| Italian | 715 | 1,215 | 1,930 | 0 | 0 | below 1 in 406 |
+| Hindi | 103 | 10 | 113 | 0 | 0 | below 1 in 38 for all of them |
+
+The labels count posts that get one from an old or from a new account. 16 are on ads for betting or cracked apps. The honest one is a report that a library catalogue was taken over by hackers who advertise betting. `shady-ad` now leaves
+reports of a hacked site alone, in Indonesian, Vietnamese, Turkish, Russian, Thai, Chinese and Korean, and the label is gone. All other labelled posts of this day kept theirs. Hindi stays hard to measure: these hours had ten posts.
+
 ## What to keep in mind
 
 - The archive does not say who is a member of a project. Only owners were left out, so many posts counted here would have
@@ -611,7 +693,7 @@ On 25 December 2026 the published 2.4.1 was installed first and 2.5.1 then put o
 
 ## Samples in this repository
 
-`npm run benchmark` runs 191 malicious and 211 harmless samples. They were written for this project, so they only show that
+`npm run benchmark` runs 248 malicious and 292 harmless samples. They were written for this project, so they only show that
 nothing broke. They carry a `¦` inside commands and addresses, and no name in them resolves to a live download.
 
 [Back to rsGuard](../README.md)

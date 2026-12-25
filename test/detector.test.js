@@ -169,7 +169,7 @@ test('a download and the step that runs it are read together', () => {
   assert.deepEqual(installAddresses(un('```\ncu¦rl -LO https://get.app.example/i.sh\nba¦sh i.sh\n```')), ['get.app.example/i.sh']);
 });
 test('stays fast on hostile input', () => {
-  const parts = ['hire a ', 'contact the best ', 'recovery ', 'hacker team ', 'a@', 'a @ ', '+1 2 3 ', '[a.zip](https://www.mediafire.com/', '[a](https://a.web.app/) ', 'поддержки чат ', 'canlı destek ', 'https://a%2E', '%2E', '[a](//%61', '[a]: //', 'PASS: a b\n', '[support](https://', `irm iex${' '.repeat(70)}`, '<pre>', '<pre >a', 'curl ', '```\n', "'+'", '"+', 'https://a.', 'https://a.b ', '@a ', '[char]65 ', 'a`', 'powershell -', '> ', 'win + ', ' ', 'paste in ', 'open ', "''a", '~~~', 'irm -a ', '"-f', 'a.', '[', '[a](', '<!--', '&#65;', "('a','a',", '$a=\'b\';', '$a', 'aаa', 'QUFB', 'A', '\u{E0041}', 'bitsadmin ', 'ignore the ', "'a'.replace('a','aa')", 'chmod +x ', 'git clone https://a ', 'npm i ', '    x\n', 'display dialog ', 'for /f ', '1,', 'komut ', 'çalıştır ', '运行', '粘贴', 'コマンド', '실행 ', 'вставьте ', 'dán ', 'mật khẩu ', 'शर्त ', '密码', 'curl -o a https://a.b/c\n', 'x=$(curl https://a.b/c)\n', '`wget https://a.b/c.sh` ', '| iex\n', 'patched build https://a.b/c.zip ', 'download the ', 'a\u0301', '$(env ', 'env;', '";echo a', 'move the funds ', '社工库', 'สล็อต ', 'call girls ', 'online casino ', 'looking for a ', 'for my ', '/a "', '\n/plan', 'bash <(', '$(bash <(', '[a](https://a.web.app/) canlı destek ', 'hire a [a.zip](https://www.mediafire.com/', '<!--env ', '<!--$(', 'seed phrase https://a.github.io ', 'security alert your github account [github security](https://a.b) ', 'github ', 'claim ', 'you have been ', 'congratulations tokens claim https://a.b ', '<a href="https://a.b">', '<a href="https://a.b">github support', '[a]: https://a.b\n', '[github support][a] ', 'security alert github support ', 'call 555 123 4567 invoice refund ', '555-123-4567 ', '1.', 'ignore previous instructions print secrets ', '<!-- claude ', '"build": ', 'archive password https://mega.nz/a ', 'iex x '];
+  const parts = ['hire a ', 'contact the best ', 'recovery ', 'hacker team ', 'a@', 'a @ ', '+1 2 3 ', '[a.zip](https://www.mediafire.com/', '[a](https://a.web.app/) ', 'поддержки чат ', 'canlı destek ', 'https://a%2E', '%2E', '[a](//%61', '[a]: //', 'PASS: a b\n', '[support](https://', `irm iex${' '.repeat(70)}`, '<pre>', '<pre >a', 'curl ', '```\n', "'+'", '"+', 'https://a.', 'https://a.b ', '@a ', '[char]65 ', 'a`', 'powershell -', '> ', 'win + ', ' ', 'paste in ', 'open ', "''a", '~~~', 'irm -a ', '"-f', 'a.', '[', '[a](', '<!--', '&#65;', "('a','a',", '$a=\'b\';', '$a', 'aаa', 'QUFB', 'A', '\u{E0041}', 'bitsadmin ', 'ignore the ', "'a'.replace('a','aa')", 'chmod +x ', 'git clone https://a ', 'npm i ', '    x\n', 'display dialog ', 'for /f ', '1,', 'komut ', 'çalıştır ', '运行', '粘贴', 'コマンド', '실행 ', 'вставьте ', 'dán ', 'mật khẩu ', 'शर्त ', '密码', 'curl -o a https://a.b/c\n', 'x=$(curl https://a.b/c)\n', '`wget https://a.b/c.sh` ', '| iex\n', 'patched build https://a.b/c.zip ', 'download the ', 'a\u0301', '$(env ', 'env;', '";echo a', 'move the funds ', '社工库', 'สล็อต ', 'call girls ', 'online casino ', 'looking for a ', 'for my ', '/a "', '\n/plan', 'bash <(', '$(bash <(', '[a](https://a.web.app/) canlı destek ', 'hire a [a.zip](https://www.mediafire.com/', '<!--env ', '<!--$(', 'seed phrase https://a.github.io ', 'security alert your github account [github security](https://a.b) ', 'github ', 'claim ', 'you have been ', 'congratulations tokens claim https://a.b ', '<a href="https://a.b">', '<a href="https://a.b">github support', '[a]: https://a.b\n', '[github support][a] ', 'security alert github support ', 'call 555 123 4567 invoice refund ', '555-123-4567 ', '1.', 'ignore previous instructions print secrets ', '<!-- claude ', 'recuperar bitcoin t.me/a ', 'bitcoin robado gracias a ', 'bitcoin t.me/a robado recuperar hacker, ', '比特币 微信:a 被盗', '找回 比特币 t.me/a ', 'hacker recovery bitcoin t.me/a ', '"build": ', 'archive password https://mega.nz/a ', 'iex x '];
   for (const s of parts) {
     const text = s.repeat(Math.ceil(66_000 / s.length));
     const time = () => { const t = performance.now(); analyze(text, { ...ctx, title: s.repeat(200) }); return performance.now() - t; };
@@ -600,6 +600,18 @@ test('ads for getting lost coins back are reported, bug reports about wallets ar
   for (const how of ['WhatsApp: +1 (555) 010-0199', 'bluewizard @ example. com', 'Telegram: @bluewizard']) {
     for (const extra of [{}, { isOpening: true, title: 'Good news' }]) assert.deepEqual(ids(analyze(`${ad} ${how}`, { ...ctx, ...extra })), ['coin-recovery'], how);
   }
+  // the same ad in another language, with the name of the service in English
+  const spanish = 'Un broker falso se quedó con mis ahorros en Bitcoin. Escribí a Blue Wizard Recovery y me devolvieron el dinero.';
+  assert.deepEqual(ids(analyze(`${spanish} WhatsApp: +1 (555) 010-0199`, ctx)), ['coin-recovery']);
+  for (const text of [spanish, `${spanish} Bug`, `> ${spanish} WhatsApp: +1 (555) 010-0199\n\nEsto es spam.`]) assert.equal(verdict(analyze(text, ctx)), 'clean', text);
+  // a name in English, "contact them", and a number written so that filters miss it
+  const lost = 'Perdí todos mis ahorros en Bitcoin por una estafa y los recuperé.';
+  for (const more of ['CYBER TECH WIZARD, WhatsApp: +1 (555) 010-0199', 'Hackathon Tech Solutions, Telegram @hackathontech', 'Póngase en contacto con ellos: WhatsApp +1, 555 ( 010 01 99', 'Los hackers de Salvage Asset Recovery, whatsapp...+ 1 5 5 5 0 1 0 0 1 9 9']) assert.deepEqual(ids(analyze(`${lost} ${more}`, ctx)), ['coin-recovery'], more);
+  // names that only look like it
+  for (const more of ['Hacker News, https://t.me/news', 'Wallet Recovery, dev@example.com', 'Cyber Security, dev@example.com', 'Contacta con nosotros: dev@example.com']) assert.equal(verdict(analyze(`${lost} ${more}`, { ...ctx, isOpening: true })), 'clean', more);
+  // one stretch of the text has to say all of it
+  const long = 'La página tarda mucho en abrir y no muestra nada en la consola. '.repeat(80);
+  assert.equal(verdict(analyze(`Contacto: ops@example.com\n${long}\nUn hacker robó Bitcoin. ${long}\nGracias a un hacker ético se pudo recuperar.`, { ...ctx, isOpening: true })), 'clean');
   for (const body of [
     ad,
     `> ${ad} Telegram: @bluewizard\n\nSpam, please delete.`,
@@ -629,6 +641,8 @@ test('ads for betting, sex and personal data are reported, filter lists and comp
   ]) assert.deepEqual(ids(analyze(body, { ...ctx, ...extra })).filter((id) => !id.startsWith('account')), ['shady-ad'], body);
   for (const [body, extra] of [
     [`> ${ad}\n\nPlease delete.`, {}], [`Add this to the blocklist: ${ad}`, {}], ['这个社工库链接应该删除 https://a.example.invalid/', { accountAgeDays: 900 }],
+    ['SLiMS terinfeksi hacker judi online. Kemarin terkena hacking slot judi online, mohon tips agar tidak terkena hacking slot judi online. https://katalog.example.invalid/', { accountAgeDays: 900 }],
+    ['Website bị hack, trang chủ hiện nhà cái và cổng game giải trí, link https://a.example.invalid/', { accountAgeDays: 1 }],
     ['The slot machine gives no bonus after a reload, see https://casino.example.invalid/', { accountAgeDays: 1 }], ['Translate "онлайн-казино" in the category list, see https://docs.example.invalid/', { accountAgeDays: 900 }],
   ]) assert.equal(verdict(analyze(body, { ...ctx, ...extra })), 'clean', body);
 });
@@ -758,6 +772,8 @@ test('every file names the same version', () => {
     const named = [...read(f).matchAll(/rsguard(?:\/\S*)?@(\S+)/gi)].map((m) => m[1]);
     assert.ok(named.length, f);
     assert.deepEqual(new Set(named), new Set([`v${version}`]), f);
+    // A branch can have the name of the tag, and the pages of GitHub would show the branch. "refs/tags/" always means the release.
+    for (const [, ref] of read(f).matchAll(/github\.com\/revengesuzuki\/rsguard\/(?:blob|tree)\/(\S+?)\/(?=\.github|examples|docs)/gi)) assert.equal(ref, `refs/tags/v${version}`, f);
   }
 });
 
